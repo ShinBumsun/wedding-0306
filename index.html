@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>저희 결혼합니다</title>
-<meta property="og:title" content="저희 결혼합니다">
+<title>결혼합니다</title>
+<meta property="og:title" content="결혼합니다">
 <meta property="og:description" content="2027년 3월 6일 토요일">
-<meta property="og:image" content="https://shinbumsun.github.io/wedding-0306/images/photo4.jpg">
+<meta property="og:image" content="https://shinbumsun.github.io/wedding-0306/images/cover.jpg">
 <meta property="og:url" content="https://shinbumsun.github.io/wedding-0306/">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,14 +34,14 @@ section{padding:80px 28px;text-align:center}
 .reveal.on{opacity:1;transform:none}
 
 /* 커버 */
-.cover{position:relative;overflow:hidden;padding:0;height:100svh;min-height:600px;max-height:900px;color:#fff}
+.cover{position:relative;overflow:hidden;padding:0;aspect-ratio:2/3;color:#fff}
 .cover img{width:100%;height:100%;transform-origin:center 30%;object-fit:cover;object-position:center 30%;animation:zoom 14s ease-out forwards}
-.cover::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 55%,rgba(0,0,0,.5) 100%)}
+.cover::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 52%,rgba(0,0,0,.42) 76%,rgba(0,0,0,.6) 100%)}
 .cover .top{position:absolute;top:36px;left:0;right:0;z-index:1}
 .cover .top .en{color:#fff;opacity:.9}
 .cover .date-big{font-family:'Cormorant Garamond',serif;font-size:22px;line-height:1;margin-top:4px;letter-spacing:.3em}
 .letter{display:block;width:88%;margin:0 auto 14px;overflow:visible;filter:drop-shadow(0 2px 10px rgba(0,0,0,.25))}
-.letter text{font-family:'Great Vibes',cursive;font-size:76px;fill:rgba(255,255,255,0);stroke:#fff;stroke-width:1.1;stroke-dasharray:900;stroke-dashoffset:900}
+.letter text{font-family:'Great Vibes',cursive;font-size:62px;fill:rgba(255,255,255,0);stroke:#fff;stroke-width:1.1;stroke-dasharray:900;stroke-dashoffset:900}
 .cover.go .letter text{animation:write 1s ease-in-out var(--d,0s) forwards,fillin .7s calc(var(--d,0s) + .45s) ease forwards}
 @keyframes write{to{stroke-dashoffset:0}}
 @keyframes fillin{to{fill:rgba(255,255,255,1);stroke-width:0}}
@@ -100,8 +100,9 @@ section{padding:80px 28px;text-align:center}
 
 /* 갤러리 */
 .gal{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.gal button{overflow:hidden;aspect-ratio:3/4}
-.gal button:first-child{grid-column:1/3;aspect-ratio:4/5}
+.gal button{overflow:hidden;aspect-ratio:2/3}
+.gal button:first-child{grid-column:1/3;aspect-ratio:3/2}
+.gal button:last-child:nth-child(even){grid-column:1/3;aspect-ratio:4/5}
 .gal img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .gal button:active img{transform:scale(1.04)}
 .lb{position:fixed;inset:0;z-index:50;background:rgba(20,16,13,.95);display:none;align-items:center;justify-content:center;touch-action:pan-y}
@@ -201,12 +202,12 @@ footer{padding:30px 0 40px;text-align:center;font-size:11px;color:#bbb0a5;font-f
 
   <!-- 커버 -->
   <section class="cover">
-    <img src="images/photo2.jpg" alt="신부 사진">
+    <img src="images/cover.jpg" alt="신랑 신부 사진">
     <div class="top">
       <p class="date-big">2027 · 03 · 06</p>
     </div>
     <div class="bottom">
-      <svg class="letter" viewBox="0 0 420 120" aria-label="We're wedding"><text x="210" y="88" text-anchor="middle">We’re wedding</text></svg>
+      <svg class="letter" viewBox="0 0 420 120" aria-label="Forever, Together"><text x="210" y="88" text-anchor="middle">Forever, Together</text></svg>
       <p class="names"><span id="cGroom"></span></p>
       <p class="info" id="cInfo"></p>
     </div>
@@ -216,9 +217,9 @@ footer{padding:30px 0 40px;text-align:center;font-size:11px;color:#bbb0a5;font-f
   <!-- 인사말 -->
   <section class="greet">
     <div class="reveal">
-      <p class="quote">"If I know what love is,<br>it is because of you."</p>
+      <p class="quote">"You make me want to better"</p>
       <p class="en">Invitation</p>
-      <h2 class="ttl">저희 결혼합니다</h2>
+      <h2 class="ttl">결혼합니다</h2>
       <p>
         서로 다른 길을 걸어온 두 사람이<br>
         이제 같은 곳을 바라보며<br>
@@ -239,11 +240,11 @@ footer{padding:30px 0 40px;text-align:center;font-size:11px;color:#bbb0a5;font-f
       <h2 class="ttl">신랑 · 신부</h2>
       <div class="couple">
         <figure>
-          <div class="ph"><img src="images/photo3.jpg" alt="신랑 사진" loading="lazy"></div>
+          <div class="ph"><img src="images/groom.jpg" alt="신랑 사진" loading="lazy"></div>
           <figcaption><span class="role-g">신랑</span><b id="gName"></b></figcaption>
         </figure>
         <figure>
-          <div class="ph"><img src="images/photo2.jpg" alt="신부 사진" loading="lazy" style="object-position:center 20%"></div>
+          <div class="ph"><img src="images/bride.jpg" alt="신부 사진" loading="lazy"></div>
           <figcaption><span class="role-b">신부</span><b id="bName"></b></figcaption>
         </figure>
       </div>
@@ -305,7 +306,7 @@ footer{padding:30px 0 40px;text-align:center;font-size:11px;color:#bbb0a5;font-f
 
   <!-- 마무리 -->
   <section class="outro">
-    <img src="images/photo1.jpg" alt="신랑 신부 사진" loading="lazy">
+    <img src="images/outro.jpg" alt="신랑 신부 사진" loading="lazy">
     <div class="msg reveal">
       <p class="en">Thank you</p>
       <p style="margin-top:18px">
@@ -361,13 +362,6 @@ footer{padding:30px 0 40px;text-align:center;font-size:11px;color:#bbb0a5;font-f
           <input type="radio" name="attend" value="불참" id="at2"><label for="at2">어려워요</label>
         </div>
       </div>
-      <div class="f" id="mealBox"><span class="lb2">식사 여부</span>
-        <div class="seg">
-          <input type="radio" name="meal" value="식사함" id="ml1"><label for="ml1">예정</label>
-          <input type="radio" name="meal" value="식사안함" id="ml2"><label for="ml2">안함</label>
-          <input type="radio" name="meal" value="미정" id="ml3"><label for="ml3">미정</label>
-        </div>
-      </div>
       <div class="f"><label for="rName">성함</label><input type="text" id="rName" name="name" placeholder="성함을 입력해주세요" maxlength="20"></div>
       <div class="f" id="compBox"><label for="rComp">동반 인원 <small>(본인 제외)</small></label>
         <select id="rComp" name="companions"><option value="0">없음</option><option value="1">1명</option><option value="2">2명</option><option value="3">3명</option><option value="4">4명</option><option value="5">5명 이상</option></select>
@@ -402,27 +396,49 @@ footer{padding:30px 0 40px;text-align:center;font-size:11px;color:#bbb0a5;font-f
    ✏️ 여기만 수정하면 됩니다
    ================================================================ */
 const CONFIG = {
-  groom: { name: '신종민', phone: '010-7466-6635', father: '아버지', mother: '어머니', order: '장남',
+  groom: { name: '신종민', first: '종민', phone: '010-7466-6635', father: '신흥기', mother: '정후숙', order: '아들',
            fatherPhone: '', motherPhone: '' },
-  bride: { name: '김희연',  phone: '010-8583-7316', father: '아버지', mother: '어머니', order: '장녀',
+  bride: { name: '김희연', first: '희연', phone: '010-8583-7316', father: '김상국', mother: '정미애', order: '딸',
            fatherPhone: '', motherPhone: '' },
 
   date: '2027-03-06',      // 예식 날짜
-  time: '',                // 예: '13:30'  (비워두면 "시간 추후 안내")
+  time: '12:00',           // 예: '13:30'  (비워두면 "시간 추후 안내")
 
-  venue: '웨스틴 서울 파르나스',   // 예식장 이름 (홀 이름 정해지면 뒤에 추가)
-  address: '서울 강남구 봉은사로 524 지하 1층',
+  venue: '웨스틴 서울 파르나스 LL층',   // 예식장 이름
+  address: '서울 강남구 봉은사로 524 LL층 (지하1층)',
   mapQuery: '웨스틴 서울 파르나스', // 지도 검색어
+  googleCid: '11563808807048052967', // 구글 지도 장소 ID (검색 결과가 여러 곳 뜨지 않도록 한 곳으로 고정)
 
   accounts: {
-    groom: [ { who: '신랑', name: '신종민', bank: '하나은행', num: '44191025819207' } ],
-    bride: [ { who: '신부', name: '김희연',   bank: '국민은행', num: '77200204195876' } ],
+    groom: [
+      { who: '신랑', name: '신종민', bank: '신한은행', num: '110318807278' },
+      { who: '신랑 아버지', name: '신흥기', bank: '하나은행', num: '28689042058807' },
+      { who: '신랑 어머니', name: '정후숙', bank: '하나은행', num: '26089051012507' },
+    ],
+    bride: [ { who: '신부', name: '김희연', bank: '하나은행', num: '44191038552807' } ],
   },
 
   rsvpUrl: 'https://script.google.com/macros/s/AKfycbzItle0jCxJPbRfP_e-IBcpeoL14ggWhiHcD0w1bSb4qK3xf2T5x9x0wRN4BgN5V9dtQg/exec',           // 구글 Apps Script 웹앱 주소 (rsvp-apps-script.gs 참고)
   rsvpAutoOpen: true,      // 첫 화면 이후 RSVP 팝업 자동으로 띄우기
 
-  photos: ['images/photo4.jpg', 'images/photo2.jpg', 'images/photo5.jpg', 'images/photo1.jpg', 'images/photo3.jpg'],
+  photos: [   // 첫 사진은 가로로 길게 표시
+    'images/gallery01.jpg',
+    'images/gallery02.jpg',
+    'images/gallery03.jpg',
+    'images/gallery04.jpg',
+    'images/gallery05.jpg',
+    'images/gallery06.jpg',
+    'images/gallery07.jpg',
+    'images/gallery08.jpg',
+    'images/gallery09.jpg',
+    'images/gallery10.jpg',
+    'images/gallery11.jpg',
+    'images/gallery12.jpg',
+    'images/gallery13.jpg',
+    'images/gallery14.jpg',
+    'images/gallery15.jpg',
+    'images/gallery16.jpg',
+  ],
 };
 /* ================================================================ */
 
@@ -435,7 +451,7 @@ const wd = WD[new Date(Y, M - 1, D).getDay()];
 function fmtTime(t){
   if(!t) return '';
   let [h, m] = t.split(':').map(Number);
-  const ap = h < 12 ? '오전' : '오후';
+  const ap = h === 12 ? '낮' : h < 12 ? '오전' : '오후';
   h = h % 12 || 12;
   return `${ap} ${h}시${m ? ' ' + m + '분' : ''}`;
 }
@@ -454,14 +470,14 @@ const venueTxt = C.venue || '장소 추후 안내';
       const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
       t.setAttribute('x', base.getStartPositionOfChar(i).x);
       t.setAttribute('y', base.getAttribute('y'));
-      t.style.setProperty('--d', (k++ * 0.17).toFixed(2) + 's');
+      t.style.setProperty('--d', (k++ * 0.13).toFixed(2) + 's');
       t.textContent = ch;
       base.parentNode.appendChild(t);
     });
     base.remove();
   }
   const go = ()=>{ if(done) return; done = true; try{ split(); }catch(e){} cover.classList.add('go'); };
-  if(document.fonts && document.fonts.load) document.fonts.load("76px 'Great Vibes'").then(go, go);
+  if(document.fonts && document.fonts.load) document.fonts.load("62px 'Great Vibes'").then(go, go);
   setTimeout(go, 1500);
 })();
 
@@ -471,8 +487,8 @@ $('#cInfo').textContent = `${Y}. ${M}. ${D}. ${wd}요일 ${C.time ? fmtTime(C.ti
 $('#gName').textContent = G.name;
 $('#bName').textContent = B.name;
 $('#parents').innerHTML =
-  `${G.father} · ${G.mother}<small>의 ${G.order}</small><b>${G.name}</b><br>` +
-  `${B.father} · ${B.mother}<small>의 ${B.order}</small><b>${B.name}</b>`;
+  `${G.father} · ${G.mother}<small>의 ${G.order}</small><b>${G.first}</b><br>` +
+  `${B.father} · ${B.mother}<small>의 ${B.order}</small><b>${B.first}</b>`;
 
 /* 일시 */
 $('#when').innerHTML = `${Y}년 ${M}월 ${D}일 ${wd}요일 ${timeTxt}<br><span style="color:var(--sub);font-size:14px">${venueTxt}</span>`;
@@ -526,7 +542,7 @@ $('#venue').textContent = venueTxt;
 $('#addr').textContent = C.address;
 if(C.address){
   const q = encodeURIComponent(C.mapQuery || C.address);
-  $('#mapBox').innerHTML = `<iframe src="https://maps.google.com/maps?q=${q}&hl=ko&z=16&output=embed" loading="lazy" title="지도"></iframe>`;
+  $('#mapBox').innerHTML = `<iframe src="https://maps.google.com/maps?${C.googleCid ? 'cid=' + C.googleCid : 'q=' + q}&hl=ko&z=16&output=embed" loading="lazy" title="지도"></iframe>`;
   $('#mapBox').style.border = '0';
   $('#nNaver').href = `https://map.naver.com/p/search/${q}`;
   $('#nKakao').href = `https://map.kakao.com/link/search/${q}`;
@@ -608,29 +624,29 @@ $('#contact').addEventListener('click', e=>{ if(e.target.id === 'contact') e.tar
     `<i>➤</i>${venueTxt}`;
   $('#agreeMore').onclick = ()=>$('#agreeDetail').classList.toggle('on');
 
-  // 불참 선택 시 식사/동반 인원 숨김
+  // 불참 선택 시 동반 인원 숨김
   form.addEventListener('change', e=>{
     if(e.target.name !== 'attend') return;
     const no = e.target.value === '불참';
-    $('#mealBox').style.display = $('#compBox').style.display = no ? 'none' : '';
+    $('#compBox').style.display = no ? 'none' : '';
   });
 
   form.addEventListener('submit', async e=>{
     e.preventDefault();
     const fd = new FormData(form);
     const need = [['side','구분을'],['attend','참석 여부를']];
-    if(fd.get('attend') === '참석') need.push(['meal','식사 여부를']);
     for(const [k, label] of need) if(!fd.get(k)) return toast(`${label} 선택해주세요`);
     if(!fd.get('name').trim()) return toast('성함을 입력해주세요');
     if(!$('#rAgree').checked) return toast('개인정보 수집에 동의해주세요');
-    if(fd.get('attend') === '불참'){ fd.set('meal', '-'); fd.set('companions', '0'); }
+    fd.set('meal', '-');   // 식사 여부 항목 삭제 (구글 시트 열 순서 유지용)
+    if(fd.get('attend') === '불참') fd.set('companions', '0');
     if(!C.rsvpUrl) return toast('RSVP 준비 중입니다. 잠시 후 다시 시도해주세요');
 
     const btn = form.querySelector('.submit');
     btn.disabled = true; btn.textContent = '전달 중...';
     try {
       await fetch(C.rsvpUrl, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(fd) });
-      form.reset(); $('#mealBox').style.display = $('#compBox').style.display = '';
+      form.reset(); $('#compBox').style.display = '';
       close(); toast('소중한 마음 전달되었습니다. 감사합니다 💐');
       try { localStorage.setItem(KEY, Date.now() + 1000*60*60*24*365); } catch(e){}
     } catch(err) {
