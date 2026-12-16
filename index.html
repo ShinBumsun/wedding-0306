@@ -68,9 +68,9 @@ section{padding:80px 28px;text-align:center}
 /* 인사말 */
 .greet p{font-size:15px;line-height:2.2}
 .quote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:17px;color:var(--sub);margin-bottom:40px;line-height:1.7}
-.parents{margin-top:44px;padding-top:36px;border-top:1px solid var(--line);font-size:15px;line-height:2.4}
-.parents b{font-weight:700;font-size:17px;margin-left:6px}
-.parents small{color:var(--sub);font-size:13px;margin:0 4px}
+.parents{display:grid;grid-template-columns:repeat(3,auto);justify-content:center;align-items:baseline;text-align:left;margin-top:44px;padding-top:36px;border-top:1px solid var(--line);font-size:15px;line-height:2.4}
+.parents b{font-weight:700;font-size:17px;margin-left:8px}
+.parents small{color:var(--sub);font-size:13px;margin:0 4px 0 6px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 24px;border:1px solid var(--line);border-radius:30px;font-size:13px;background:var(--paper);transition:background .2s}
 .btn:active{background:var(--accent-soft)}
 .contact-btn{margin-top:28px}
@@ -301,7 +301,7 @@ footer{padding:30px 0 40px;text-align:center;font-size:11px;color:#bbb0a5;font-f
     <div class="reveal">
       <p class="en">Account</p>
       <h2 class="ttl">마음 전하실 곳</h2>
-      <p class="acc-desc">참석이 어려우신 분들을 위해<br>계좌번호를 기재하였습니다.<br>너그러운 마음으로 양해 부탁드립니다.</p>
+      <p class="acc-desc">멀리서나마 축하의 마음을<br>전하고자 하시는 분들을 위해<br>마음 전하실 곳을 안내드립니다.<br>따뜻한 축복에 깊이 감사드립니다.</p>
       <div id="accs"></div>
     </div>
   </section>
@@ -399,7 +399,7 @@ footer{padding:30px 0 40px;text-align:center;font-size:11px;color:#bbb0a5;font-f
    ================================================================ */
 const CONFIG = {
   groom: { name: '신종민', first: '종민', phone: '010-7466-6635', father: '신흥기', mother: '정후숙', order: '아들',
-           fatherPhone: '', motherPhone: '' },
+           fatherPhone: '010-4705-6635', motherPhone: '010-4703-6635' },
   bride: { name: '김희연', first: '희연', phone: '010-8583-7316', father: '김상국', mother: '정미애', order: '딸',
            fatherPhone: '', motherPhone: '' },
 
@@ -413,11 +413,11 @@ const CONFIG = {
 
   accounts: {
     groom: [
-      { who: '신랑', name: '신종민', bank: '신한은행', num: '110318807278' },
-      { who: '신랑 아버지', name: '신흥기', bank: '하나은행', num: '28689042058807' },
-      { who: '신랑 어머니', name: '정후숙', bank: '하나은행', num: '26089051012507' },
+      { who: '신랑', name: '신종민', bank: '신한은행', num: '110-318-807278' },
+      { who: '신랑 아버지', name: '신흥기', bank: '하나은행', num: '286-890420-58807' },
+      { who: '신랑 어머니', name: '정후숙', bank: '하나은행', num: '260-890510-12507' },
     ],
-    bride: [ { who: '신부', name: '김희연', bank: '하나은행', num: '44191038552807' } ],
+    bride: [ { who: '신부', name: '김희연', bank: '하나은행', num: '441-910385-52807' } ],
   },
 
   rsvpUrl: 'https://script.google.com/macros/s/AKfycbzItle0jCxJPbRfP_e-IBcpeoL14ggWhiHcD0w1bSb4qK3xf2T5x9x0wRN4BgN5V9dtQg/exec',           // 구글 Apps Script 웹앱 주소 (rsvp-apps-script.gs 참고)
@@ -486,8 +486,8 @@ $('#cInfo').textContent = `${Y}. ${M}. ${D}. ${wd}요일 ${C.time ? fmtTime(C.ti
 $('#gName').textContent = G.name;
 $('#bName').textContent = B.name;
 $('#parents').innerHTML =
-  `${G.father} · ${G.mother}<small>의 ${G.order}</small><b>${G.first}</b><br>` +
-  `${B.father} · ${B.mother}<small>의 ${B.order}</small><b>${B.first}</b>`;
+  `<span>${G.father} · ${G.mother}</span><small>의 ${G.order}</small><b>${G.first}</b>` +
+  `<span>${B.father} · ${B.mother}</span><small>의 ${B.order}</small><b>${B.first}</b>`;
 
 /* 일시 */
 $('#when').innerHTML = `${Y}년 ${M}월 ${D}일 ${wd}요일 ${timeTxt}<br><span style="color:var(--sub);font-size:14px">${venueTxt}</span>`;
@@ -558,7 +558,7 @@ $('#accs').innerHTML = [['groom','신랑측'],['bride','신부측']].map(([k,lab
     <button>${label} 계좌번호<i></i></button>
     <div class="body">${C.accounts[k].map(a=>`
       <div class="row"><div><small>${a.who} ${a.name}</small>${a.bank} ${a.num}</div>
-      <button class="btn" data-copy="${a.bank} ${a.num}">복사</button></div>`).join('')}
+      <button class="btn" data-copy="${a.bank} ${a.num.replace(/-/g, '')}">복사</button></div>`).join('')}
     </div>
   </div>`).join('');
 document.querySelectorAll('.acc>button').forEach(b=>b.onclick=()=>{
