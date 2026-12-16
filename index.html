@@ -68,9 +68,9 @@ section{padding:80px 28px;text-align:center}
 /* 인사말 */
 .greet p{font-size:15px;line-height:2.2}
 .quote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:17px;color:var(--sub);margin-bottom:40px;line-height:1.7}
-.parents{display:grid;grid-template-columns:repeat(3,auto);justify-content:center;align-items:baseline;text-align:left;margin-top:44px;padding-top:36px;border-top:1px solid var(--line);font-size:15px;line-height:2.4}
-.parents b{font-weight:700;font-size:17px;margin-left:8px}
-.parents small{color:var(--sub);font-size:13px;margin:0 4px 0 6px}
+.parents{display:grid;grid-template-columns:repeat(3,auto);justify-content:center;align-items:baseline;text-align:left;margin-top:44px;padding-top:36px;border-top:1px solid var(--line);font-size:17px;line-height:2.2}
+.parents b{font-weight:400}
+.parents small{font-size:inherit;text-align:center;margin:0 10px 0 6px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 24px;border:1px solid var(--line);border-radius:30px;font-size:13px;background:var(--paper);transition:background .2s}
 .btn:active{background:var(--accent-soft)}
 .contact-btn{margin-top:28px}
@@ -486,8 +486,8 @@ $('#cInfo').textContent = `${Y}. ${M}. ${D}. ${wd}요일 ${C.time ? fmtTime(C.ti
 $('#gName').textContent = G.name;
 $('#bName').textContent = B.name;
 $('#parents').innerHTML =
-  `<span>${G.father} · ${G.mother}</span><small>의 ${G.order}</small><b>${G.first}</b>` +
-  `<span>${B.father} · ${B.mother}</span><small>의 ${B.order}</small><b>${B.first}</b>`;
+  `<span>${G.father} · ${G.mother}의</span><small>${G.order}</small><b>${G.first}</b>` +
+  `<span>${B.father} · ${B.mother}의</span><small>${B.order}</small><b>${B.first}</b>`;
 
 /* 일시 */
 $('#when').innerHTML = `${Y}년 ${M}월 ${D}일 ${wd}요일 ${timeTxt}<br><span style="color:var(--sub);font-size:14px">${venueTxt}</span>`;
